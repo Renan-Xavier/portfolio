@@ -67,34 +67,79 @@ export const profile: Profile = {
 };
 
 export const stats: Stat[] = [
-  { value: 10, suffix: "", label: "projetos autorais & acadêmicos" },
-  { value: 16, suffix: "+", label: "tecnologias & frameworks" },
+  { value: 11, suffix: "", label: "projetos autorais & acadêmicos" },
+  { value: 20, suffix: "+", label: "tecnologias & frameworks" },
   { value: 4, suffix: "", label: "áreas de especialização" }
 ];
 
 export const skills: SkillCategory[] = [
   {
     title: "Back-end & Dados",
-    items: "Java 21, Spring Boot 3, APIs RESTful, Oracle SQL, PL/SQL, Flyway, PostgreSQL, Prisma, Spring Security, Hibernate, JDBC."
+    items: "Java 21, Spring Boot 3, Node.js, Drizzle ORM, Better Auth, Python/FastAPI, APIs RESTful, Neon PostgreSQL, Oracle SQL, PL/SQL, Flyway, Spring Security, Webhooks HMAC."
   },
   {
     title: "Front-end & Mobile",
-    items: "React 19/18, Next.js 15, TypeScript, JavaScript, Tailwind CSS, Kotlin 2.0, Jetpack Compose, Material 3, Vite, UI/UX Design."
+    items: "React 19/18, Next.js 16/15, TypeScript, JavaScript, Tailwind CSS, Kotlin 2.0, Jetpack Compose, Material 3, Vite, UI/UX Design."
   },
   {
     title: "Desktop & Automação",
     items: "Electron 35, C# Win32 Native Helper, Python 3, Playwright, BeautifulSoup, FFmpeg, Bash, Automação IoT."
   },
   {
-    title: "DevOps & Ferramentas",
-    items: "Git, GitHub, Docker, Docker Compose, Postman, Oracle Data Modeler, Android Studio, VS Code, Linux."
+    title: "DevOps, Testes & Cloud",
+    items: "Git, GitHub Actions CI/CD, Docker, Docker Compose, Vitest, Playwright E2E, Vercel, Oracle Data Modeler, Linux."
   }
 ];
 
 export const projects: Project[] = [
   {
-    slug: "ecofleet-telemetria-esg",
+    slug: "pulsequeue-saas",
     index: "01",
+    title: "PulseQueue: Filas & Webhooks SaaS",
+    client: "Projeto Autoral Full Stack (Em Produção)",
+    category: "SaaS Multi-Tenant · Tempo Real (SSE) · HMAC Webhooks",
+    year: "2026",
+    role: "Full Stack · Next.js 16 · Neon Postgres · TypeScript",
+    summary: "Plataforma SaaS B2B Multi-Tenant em produção para orquestração de filas operacionais e SLA em tempo real (SSE), autenticação RBAC com Better Auth, fila transacional Outbox e Webhooks HMAC-SHA256 idempotentes.",
+    overview: "Aplicação Full Stack TypeScript completa rodando em produção na Vercel conectada ao banco PostgreSQL real (Neon Serverless via Marketplace), sem mocks no navegador. Resolve a gestão de filas e SLA crítico em operações B2B com isolamento estrito Multi-Tenant (workspaces independentes TechLog Brasil e NovaCare Saúde), controle de acesso RBAC (ADMIN vs OPERATOR) protegido por Proxy (Next.js 16) e validação no servidor, transmissão em tempo real via Server-Sent Events entre Painel CCO, Painel TV público e Totem de Check-in, além de ingestão segura de Webhooks com verificação criptográfica HMAC-SHA256 (timingSafeEqual) e chave de idempotência no banco.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Neon PostgreSQL", "Drizzle ORM", "Better Auth", "SSE Real-Time", "HMAC-SHA256", "Vitest", "Playwright E2E", "GitHub Actions CI", "Docker"],
+    highlights: [
+      "Persistência 100% real em produção no Neon PostgreSQL com Drizzle ORM, pool gerenciado para Vercel Fluid Compute (@vercel/functions) e ambiente containerizado via Docker Compose.",
+      "Autenticação e Multi-Tenancy ponta a ponta com Better Auth, cookies HttpOnly assinados, onboarding de novos workspaces e acesso Demo em 1 clique para validar isolamento entre tenants e bloqueio RBAC (403 Forbidden).",
+      "Sincronização instantânea entre abas (/dashboard CCO, /tv ao vivo e /portal totem) usando Server-Sent Events (SSE) nativo em Node.js Runtime com detecção de revisão no PostgreSQL.",
+      "Engine de Webhooks HMAC-SHA256 com timingSafeEqual, proteção anti-replay (janela de 300s), fila transacional Outbox com backoff exponencial e Idempotency-Key única impedindo criação de tickets duplicados (HTTP 200 deduplicated).",
+      "Qualidade verificada em 3 camadas: testes unitários em Vitest, testes E2E no navegador real com Playwright e pipeline CI em GitHub Actions subindo PostgreSQL 16 real."
+    ],
+    challenge: "Garantir consistência transacional na alocação concorrente de senhas com SLA, propagar atualizações em tempo real em arquitetura serverless multi-instância e blindar webhooks contra adulteração e duplicidade sem depender de mocks.",
+    outcome: "SaaS Full Stack completo publicado em produção na Vercel com PostgreSQL Neon ativo, 100% dos testes unitários (Vitest) e E2E (Playwright) aprovados e CI configurado.",
+    githubUrl: "https://github.com/Renan-Xavier/pulsequeue-saas",
+    liveUrl: "https://pulsequeue-saas.vercel.app",
+    images: [
+      {
+        title: "Central Operacional CCO (Tempo Real SSE, SLA & RBAC)",
+        url: "/images/projects/pulsequeue-saas/01-dashboard-cco.png",
+        caption: "Painel autenticado multi-tenant com KPIs ao vivo, ordenação por prioridade e SLA, chamada por guichê e stream SSE conectado."
+      },
+      {
+        title: "Painel TV Público Ao Vivo com Alternador Multi-Tenant",
+        url: "/images/projects/pulsequeue-saas/02-painel-tv-sse.png",
+        caption: "Visão pública de chamados conectada via Server-Sent Events (LIVE SSE) exibindo senhas chamadas e próximos da fila sem expor dados sensíveis."
+      },
+      {
+        title: "Laboratório de Webhooks HMAC-SHA256, Idempotência & Outbox",
+        url: "/images/projects/pulsequeue-saas/03-webhooks-hmac.png",
+        caption: "Teste ao vivo comprovando validação criptográfica X-Pulse-Signature e deduplicação idempotente HTTP 200 sem duplicar tickets."
+      },
+      {
+        title: "Trilha Imutável de Auditoria & Governança RBAC",
+        url: "/images/projects/pulsequeue-saas/04-auditoria-rbac.png",
+        caption: "Registro auditável de atores, ações e equipe do workspace isolado (ADMIN vs OPERATOR)."
+      }
+    ]
+  },
+  {
+    slug: "ecofleet-telemetria-esg",
+    index: "02",
     title: "EcoFleet: Telemetria & Carbono ESG",
     client: "Plataforma SaaS Corporativa",
     category: "SaaS Full Stack · Auditoria de Frotas & Carbono",
@@ -143,7 +188,7 @@ export const projects: Project[] = [
   },
   {
     slug: "radarbairro-citizentech",
-    index: "02",
+    index: "03",
     title: "RadarBairro: CitizenTech",
     client: "Global Solution FIAP (2TDS)",
     academicBadge: "Projeto Acadêmico · Global Solution FIAP",
@@ -180,7 +225,7 @@ export const projects: Project[] = [
   },
   {
     slug: "smartsec-ai",
-    index: "03",
+    index: "04",
     title: "SmartSec AI: CFTV Preditivo & LGPD",
     client: "Startup One FIAP (2TDS)",
     academicBadge: "Projeto Acadêmico · Startup One FIAP",
@@ -226,7 +271,7 @@ export const projects: Project[] = [
   },
   {
     slug: "esg-spring-api",
-    index: "04",
+    index: "05",
     title: "ESG Spring API",
     client: "FIAP ESG Track",
     category: "Controle de Cadeia de Suprimentos & Carbono",
@@ -248,7 +293,7 @@ export const projects: Project[] = [
   },
   {
     slug: "drawer-windows-organizer",
-    index: "05",
+    index: "06",
     title: "Drawer: Windows Desktop",
     client: "Projeto Autoral",
     category: "Organizador de Atalhos Estilo Discord",
@@ -269,7 +314,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bestsign-android",
-    index: "06",
+    index: "07",
     title: "BestSign: Assinador PDF",
     client: "Mobile Security",
     category: "Assinatura Eletrônica & Biometria Nativa",
@@ -292,7 +337,7 @@ export const projects: Project[] = [
   },
   {
     slug: "trivus-bank",
-    index: "07",
+    index: "08",
     title: "Trivus Bank",
     client: "Fintech Educativa FIAP",
     category: "Plataforma Bancária Acessível & Inclusiva",
@@ -313,7 +358,7 @@ export const projects: Project[] = [
   },
   {
     slug: "careinho-jornada-do-cuidado",
-    index: "08",
+    index: "09",
     title: "CAREinho: Jornada do Cuidado",
     client: "Challenge FIAP",
     category: "Saúde Digital & Redução de No-Show",
@@ -334,7 +379,7 @@ export const projects: Project[] = [
   },
   {
     slug: "automacao-esg-plsql",
-    index: "09",
+    index: "10",
     title: "Automação ESG & IoT",
     client: "Eficiência Energética Corporativa",
     category: "Triggers & Banco de Dados Oracle",
@@ -355,7 +400,7 @@ export const projects: Project[] = [
   },
   {
     slug: "skillhub-fiap",
-    index: "10",
+    index: "11",
     title: "SkillHub: Global Solution",
     client: "Global Solution FIAP",
     category: "Capacitação & Mapeamento de Talentos",
